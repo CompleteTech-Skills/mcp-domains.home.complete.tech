@@ -1,0 +1,51 @@
+extensions = ["com", "ai"]
+prefixes = [""]
+suffixes = ["", "lab", "labs", "technology", "technologie", "technologies", "-lab", "-labs", "-technology", "-technologie", "-technologies"]
+minimum_word_length = 6
+# maximum_word_length = 32
+threads = 4
+memory_limit = "3400MB"
+cache_hours = 24
+
+[weights]
+brandability = 16
+memorability = 12
+pronounceability = 9
+spelling = 6
+length = 5
+frequency = 4
+meaning = 4
+professional = 5
+technology = 6
+artificial_intelligence = 5
+science = 5
+commercial = 6
+distinctiveness = 5
+international = 4
+hyphen = 3
+negative = 8
+trademark = 6
+availability = 8
+dual_extension = 7
+registration_cost = 2
+renewal_cost = 3
+
+[verification.cloudflare]
+batch_size = 20
+interval_seconds = 2.5
+concurrency = 1
+
+[verification.porkbun]
+batch_size = 25
+interval_seconds = 8.0
+concurrency = 1
+
+[verification.rdap]
+batch_size = 1
+interval_seconds = 1.0
+concurrency = 2
+
+[verification.dns]
+batch_size = 1
+interval_seconds = 0.6
+concurrency = 2

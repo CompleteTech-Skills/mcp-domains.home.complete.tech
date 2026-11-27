@@ -1,0 +1,10 @@
+[package]
+name = "dictionary-domain-scan"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+flate2 = "1"
+memchr = "2"
+rustc-hash = "2"
+zstd = "0.13"

@@ -24,6 +24,7 @@ export interface PriceQuote {
   registrarName: string;
   currency: string;
   registrationCost?: number;
+  minimumRegistrationYears?: number;
   renewalCost?: number;
   transferCost?: number;
   available?: boolean | null;

@@ -69,7 +69,7 @@ export class CloudflareProvider implements RegistrarProvider {
         ? Number(result.pricing.registration_cost)
         : undefined,
       renewalCost: result.pricing?.renewal_cost ? Number(result.pricing.renewal_cost) : undefined,
-      available: result.registrable,
+      available: result.registrable ? true : result.reason === 'domain_unavailable' ? false : null,
       exact: true,
       note: result.reason
         ? `Cloudflare check reason: ${result.reason}`

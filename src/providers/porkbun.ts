@@ -17,10 +17,15 @@ interface PorkbunPricingResponse {
 
 interface PorkbunCheckResponse {
   status: string;
-  avail?: string;
-  price?: string;
-  renewalPrice?: string;
-  transferPrice?: string;
+  response?: {
+    avail?: string;
+    price?: string;
+    minDuration?: number;
+    additional?: {
+      renewal?: { price?: string };
+      transfer?: { price?: string };
+    };
+  };
   message?: string;
 }
 
@@ -112,16 +117,22 @@ export class PorkbunProvider implements RegistrarProvider {
       return null;
     }
 
+    const result = payload.response;
+    if (!result) {
+      return null;
+    }
+
     return {
       registrar: 'porkbun',
       registrarName: 'Porkbun',
       currency: 'USD',
-      registrationCost: payload.price ? Number(payload.price) : undefined,
-      renewalCost: payload.renewalPrice ? Number(payload.renewalPrice) : undefined,
-      transferCost: payload.transferPrice ? Number(payload.transferPrice) : undefined,
-      available: payload.avail === 'yes',
+      registrationCost: result.price ? Number(result.price) : undefined,
+      minimumRegistrationYears: result.minDuration,
+      renewalCost: result.additional?.renewal?.price ? Number(result.additional.renewal.price) : undefined,
+      transferCost: result.additional?.transfer?.price ? Number(result.additional.transfer.price) : undefined,
+      available: result.avail === 'yes' ? true : result.avail === 'no' ? false : null,
       exact: true,
-      note: 'Exact domain check from Porkbun.',
+      note: `Exact domain check from Porkbun.${result.minDuration ? ` Minimum registration term: ${result.minDuration} year(s); registration price is per year.` : ''}`,
       checkedAt: new Date().toISOString(),
     };
   }

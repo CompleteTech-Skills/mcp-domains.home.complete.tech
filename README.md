@@ -63,6 +63,9 @@ npm pack --dry-run
 variables explicitly. Source lives in `src/`, provider adapters in
 `src/providers/`, and the optional agent workflow in `skills/domain-buyer/`.
 
+For bulk English dictionary discovery, local zone comparisons, and ranked
+`.com` and `.ai` inventories, see [Dictionary domain discovery](domain_discovery/README.md).
+
 Git excludes credentials, local MCP configuration, private `research/` output,
 builds, and dependency directories. The npm package uses an explicit file
 allowlist. These controls do not remove files already tracked in Git: review
