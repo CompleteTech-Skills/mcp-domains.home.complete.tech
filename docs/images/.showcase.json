@@ -1,0 +1,74 @@
+{
+ "config_sha256": "06c33ba1e49aafdf8cd56813a9b1ac3c193bba6dc7d026f9adc9e6a12b142214",
+ "fingerprint": "f0fe8247b1ab017bd08a93087d785dec7574607ff74e6c9d2344b8fbd5ff53c2",
+ "inputs": {
+  "description": "MCP server for domain discovery, registrar comparison, heuristic scoring, and guarded domain registration.",
+  "icon_sha256": "b9905cf473514573579f84a396bfbd0dc3eac8f3eaf101cb7e90587b561ef46d",
+  "language": "Python",
+  "license": null,
+  "override_sha256": null,
+  "owner": "CompleteTech-Skills",
+  "repo": "mcp-domains.home.complete.tech",
+  "topics": [
+   "completetech",
+   "domains",
+   "mcp",
+   "model-context-protocol",
+   "typescript"
+  ],
+  "type": "mcp-server",
+  "visibility": "public"
+ },
+ "outputs": {
+  "banner.png": {
+   "bytes": 145506,
+   "chips": [
+    {
+     "box": [
+      520,
+      235.0,
+      96.1,
+      38
+     ],
+     "kind": "key",
+     "source": "cli",
+     "text": "Python"
+    },
+    {
+     "box": [
+      628.1,
+      235.0,
+      134.6,
+      38
+     ],
+     "kind": "attr",
+     "source": "cli",
+     "text": "MCP server"
+    },
+    {
+     "box": [
+      774.7,
+      235.0,
+      114.2,
+      38
+     ],
+     "kind": "attr",
+     "source": "cli",
+     "text": "Domains"
+    }
+   ],
+   "fingerprint": "f0fe8247b1ab017bd08a93087d785dec7574607ff74e6c9d2344b8fbd5ff53c2",
+   "icon_source": "cli",
+   "px": [
+    2560,
+    720
+   ],
+   "repository_id": 1409964680,
+   "scale": 2,
+   "sha256": "7984ff5ac603c9c0b5f7d529b39b4e33df3c32bb2cd30d2956615d30274ebe7a"
+  }
+ },
+ "schema": 1,
+ "skill_version": "1.0.0",
+ "standard": "ct-std-v1"
+}
