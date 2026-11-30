@@ -1,3 +1,5 @@
+![Royal blue outlined globe with azure meridian and equator lines and a gold padlock on a pale background](docs/images/banner.png)
+
 # Domain Suite MCP
 
 TypeScript Model Context Protocol (MCP) server for domain discovery, registrar
