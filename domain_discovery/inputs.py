@@ -6,6 +6,7 @@ from email.utils import parsedate_to_datetime
 from hashlib import file_digest
 from pathlib import Path
 import gzip
+import io
 import json
 import os
 import shutil
@@ -184,7 +185,7 @@ def open_binary(path):
     if path.suffix == ".gz":
         return gzip.open(path, "rb")
     if path.suffix == ".zst":
-        return zstandard.open(path, "rb")
+        return io.BufferedReader(zstandard.open(path, "rb"))
     if path.suffix == ".zip":
         raise ValueError("Select an archive member with zipfile.ZipFile")
     return path.open("rb")
