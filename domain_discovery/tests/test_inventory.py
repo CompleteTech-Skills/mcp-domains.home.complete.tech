@@ -61,6 +61,7 @@ def test_inventory_exports_dedupes_and_classifies(tmp_path):
         assert candidates["vectorlabs.ai"] == "UNKNOWN"
         assert candidates["vector-labs.ai"] == "VERIFICATION_FAILED"
         assert candidates["example.com"] == "RESERVED"
+        assert candidates["chromatogram.com"] == "CONFIRMED_AVAILABLE"
         assert candidates["chromatogram.ai"] == "PREMIUM_AVAILABLE"
         summary = current_counts(db, tmp_path)
         assert summary["dual_extension_names"] == 1
@@ -84,29 +85,19 @@ def test_inventory_exports_dedupes_and_classifies(tmp_path):
             assert "score_band" not in reader.fieldnames
             assert [float(row["overall_score"]) for row in reader] == scores
         store_checks(tmp_path, "cloudflare", {"vectorlab.ai": Check("CONFIRMED_AVAILABLE", "new live result")})
+        store_checks(tmp_path, "porkbun", {"chromatogram.com": Check("REGISTERED", "conflicting fixture")})
         rank(db, tmp_path, config, sources)
         assert stage_for_exports(db, tmp_path, minimum_labels=0) == stage
-        assert db.execute("SELECT availability_status FROM export_candidates WHERE domain='vectorlab.ai'").fetchall() == [("CONFIRMED_AVAILABLE",)]
+        refreshed = dict(db.execute(
+            "SELECT domain, availability_status FROM export_candidates "
+            "WHERE domain IN ('chromatogram.com', 'vectorlab.ai')"
+        ).fetchall())
+        assert refreshed == {"chromatogram.com": "UNKNOWN", "vectorlab.ai": "CONFIRMED_AVAILABLE"}
         assert db.execute("SELECT count(*) FROM export_candidates").fetchone() == (108,)
         query = "SELECT domain, availability_status FROM all_candidates WHERE domain='example.com'"
         assert copy_query(db, query, tmp_path / "one.jsonl", "json") == 1
         assert '"availability_status":"RESERVED"' in (tmp_path / "one.jsonl").read_text()
         assert copy_query(db, query, tmp_path / "one.parquet", "parquet") == 1
-
-
-def test_refresh_handles_provider_disagreement(tmp_path):
-    inputs = tmp_path / "inputs"
-    inputs.mkdir()
-    (inputs / "words.txt").write_text("vector\n", encoding="utf-8")
-    sources = [{"id": "dict", "kind": "dictionary", "format": "lines", "file": "words.txt", "trust": 3}]
-    config = get_config()
-    store_checks(tmp_path, "cloudflare", {"vector.com": Check("CONFIRMED_AVAILABLE", "fixture")})
-    store_checks(tmp_path, "porkbun", {"vector.com": Check("REGISTERED", "fixture")})
-    with connect(tmp_path / "output" / "domains.duckdb", config) as db:
-        build_inventory(db, tmp_path, sources, config)
-        domain_sources(db, tmp_path, sources, config)
-        rank(db, tmp_path, config, sources)
-        assert db.execute("SELECT availability_status FROM all_candidates WHERE domain='vector.com'").fetchone() == ("UNKNOWN",)
 
 
 def test_configured_affixes_extensions_and_incremental_word_limits(tmp_path):

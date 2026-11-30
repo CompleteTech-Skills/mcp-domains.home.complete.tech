@@ -1,3 +1,5 @@
+import json
+
 import httpx
 
 from domain_discovery.verification import cloudflare_check, dns_check, fetch_checks, porkbun_check, rdap_check
@@ -29,13 +31,20 @@ def test_negative_dns_and_rdap_remain_nondecisive():
     assert rdap_check(httpx.Response(200), {"objectClassName": "domain", "ldhName": "different.ai"}, "sample.ai").status == "VERIFICATION_FAILED"
 
 
-def test_read_only_endpoint_guard_and_rate_limit():
+def test_read_only_endpoint_preserves_batch_and_retry_after():
+    domains = ("sample.ai", "second-sample.ai")
+
     def mock(request):
-        assert request.url.path == "/client/v4/accounts/test/registrar/domain-check"
+        assert str(request.url) == "https://api.cloudflare.com/client/v4/accounts/test/registrar/domain-check"
         assert request.method == "POST"
+        assert json.loads(request.content) == {"domains": list(domains)}
         return httpx.Response(429, headers={"Retry-After": "42"}, json={})
 
+    credentials = {"CLOUDFLARE_ACCOUNT_ID": "test", "CLOUDFLARE_API_TOKEN": "test"}
     with httpx.Client(transport=httpx.MockTransport(mock)) as client:
-        response = fetch_checks(client, "cloudflare", ("sample.ai",), {"CLOUDFLARE_ACCOUNT_ID": "test", "CLOUDFLARE_API_TOKEN": "test"}, {})
+        response = fetch_checks(client, "cloudflare", domains, credentials, {})
+
     assert response.retry and response.delay == 42
-    assert response.records["sample.ai"].status == "VERIFICATION_FAILED"
+    assert {domain: check.status for domain, check in response.records.items()} == dict.fromkeys(
+        domains, "VERIFICATION_FAILED"
+    )
