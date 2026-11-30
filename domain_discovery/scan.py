@@ -61,7 +61,6 @@ def scan_python(label_file, jobs):
         parse = splitter(source["format"])
         rows = data_bytes = 0
         with open_binary(path) as raw, temporary.open("wb", buffering=1024 * 1024) as output:
-            # zstd.open() returns a buffered reader, as do the plain and gzip paths.
             for line in raw:
                 rows += 1
                 data_bytes += len(line)

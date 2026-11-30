@@ -1,5 +1,7 @@
 import csv
 
+import zstandard
+
 from domain_discovery.__main__ import rank
 from domain_discovery.lexicon import normalize
 from domain_discovery.model import build_inventory, connect, domain_sources, get_config
@@ -31,12 +33,12 @@ def test_inventory_exports_dedupes_and_classifies(tmp_path):
     inputs.mkdir()
     (inputs / "words.txt").write_text("vector\nvectorlab\nexample\nchromatogram\n" + "z" * 64 + "\n", encoding="utf-8")
     (inputs / "zone.txt").write_text("vector.com. 86400 IN NS ns.example.com.\nvector.com. 86400 IN NS ns2.example.com.\n", encoding="utf-8")
-    (inputs / "observed.txt").write_text("vectorlab.ai\n", encoding="utf-8")
+    (inputs / "observed.txt.zst").write_bytes(zstandard.ZstdCompressor().compress(b"vectorlab.ai\n"))
     sources = [
         {"id": "dict", "kind": "dictionary", "format": "lines", "file": "words.txt", "trust": 3},
         {"id": "czds", "kind": "domains", "format": "zone", "file": "zone.txt", "snapshot": "2026-11-27",
          "extensions": ["com"], "evidence": "zone"},
-        {"id": "observed", "kind": "domains", "format": "domains", "file": "observed.txt", "snapshot": "2026-11-27",
+        {"id": "observed", "kind": "domains", "format": "domains", "file": "observed.txt.zst", "snapshot": "2026-11-27",
          "extensions": ["ai"], "evidence": "observation"},
     ]
     config = get_config()
@@ -53,6 +55,7 @@ def test_inventory_exports_dedupes_and_classifies(tmp_path):
         assert counts["duplicate_candidates"] == 2
         assert counts["invalid_candidates"] == 22
         domain_sources(db, tmp_path, sources, config, engine="python")
+        assert db.execute("SELECT label, extension FROM bulk_hits WHERE source='observed'").fetchall() == [("vectorlab", "ai")]
         rank(db, tmp_path, config, sources)
         candidates = dict(db.execute("SELECT domain,availability_status FROM all_candidates").fetchall())
         assert candidates["vector.com"] == "REGISTERED"
