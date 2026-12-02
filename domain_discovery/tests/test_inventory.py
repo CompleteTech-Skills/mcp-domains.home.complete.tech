@@ -3,8 +3,9 @@ import csv
 import zstandard
 
 from domain_discovery.__main__ import rank
+from domain_discovery.inputs import file_hash, write_json
 from domain_discovery.lexicon import normalize
-from domain_discovery.model import build_inventory, connect, domain_sources, get_config
+from domain_discovery.model import INVENTORY_VERSION, build_inventory, connect, domain_sources, fingerprint, get_config
 from domain_discovery.publish import copy_query, current_counts, export_files, export_staged_ranking, queue_domains, stage_for_exports
 from domain_discovery.verification import Check, Reply, open_cache, save_reply, now
 
@@ -34,11 +35,15 @@ def test_inventory_exports_dedupes_and_classifies(tmp_path):
     (inputs / "words.txt").write_text("vector\nvectorlab\nexample\nchromatogram\n" + "z" * 64 + "\n", encoding="utf-8")
     (inputs / "zone.txt").write_text("vector.com. 86400 IN NS ns.example.com.\nvector.com. 86400 IN NS ns2.example.com.\n", encoding="utf-8")
     (inputs / "observed.txt.zst").write_bytes(zstandard.ZstdCompressor().compress(b"vectorlab.ai\n"))
+    vertices = inputs / "vertices.txt"
+    vertices.write_bytes(b"1\tai.vectorlab\r\n")
     sources = [
         {"id": "dict", "kind": "dictionary", "format": "lines", "file": "words.txt", "trust": 3},
         {"id": "czds", "kind": "domains", "format": "zone", "file": "zone.txt", "snapshot": "2026-11-27",
          "extensions": ["com"], "evidence": "zone"},
         {"id": "observed", "kind": "domains", "format": "domains", "file": "observed.txt.zst", "snapshot": "2026-11-27",
+         "extensions": ["ai"], "evidence": "observation"},
+        {"id": "vertices", "kind": "domains", "format": "cc_vertices", "file": vertices.name, "snapshot": "2026-11-27",
          "extensions": ["ai"], "evidence": "observation"},
     ]
     config = get_config()
@@ -50,12 +55,26 @@ def test_inventory_exports_dedupes_and_classifies(tmp_path):
     })
     store_checks(tmp_path, "rdap", {"vector.ai": Check("RDAP_NOT_FOUND", "fixture")})
     with connect(tmp_path / "output" / "domains.duckdb", config) as db:
-        _, counts = build_inventory(db, tmp_path, sources, config)
+        label_hash, counts = build_inventory(db, tmp_path, sources, config)
         assert counts["generated_candidates"] == 110
         assert counts["duplicate_candidates"] == 2
         assert counts["invalid_candidates"] == 22
+        # The earlier Python scanner cached zero matches for this vertex file.
+        screen = tmp_path / "screen"
+        screen.mkdir()
+        old_key = fingerprint([INVENTORY_VERSION, label_hash, file_hash(vertices), ["ai"], "cc_vertices"])
+        old_hits = screen / f"vertices-{old_key}.tsv"
+        old_hits.touch()
+        write_json(old_hits.with_suffix(".json"), [{
+            "source": "vertices", "extension": "ai", "total_input_rows": 1,
+            "decompressed_bytes": vertices.stat().st_size, "tld_rows": 0, "matched_rows": 0,
+            "elapsed_seconds": 0, "engine": "Python streaming exact hash",
+        }])
         domain_sources(db, tmp_path, sources, config, engine="python")
-        assert db.execute("SELECT label, extension FROM bulk_hits WHERE source='observed'").fetchall() == [("vectorlab", "ai")]
+        assert db.execute(
+            "SELECT source, label, extension FROM bulk_hits "
+            "WHERE source IN ('observed', 'vertices') ORDER BY source"
+        ).fetchall() == [("observed", "vectorlab", "ai"), ("vertices", "vectorlab", "ai")]
         rank(db, tmp_path, config, sources)
         candidates = dict(db.execute("SELECT domain,availability_status FROM all_candidates").fetchall())
         assert candidates["vector.com"] == "REGISTERED"

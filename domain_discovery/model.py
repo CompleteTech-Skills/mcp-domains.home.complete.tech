@@ -279,7 +279,11 @@ def domain_sources(db, work, sources, config, scanner_path=SCANNER, engine="auto
                     out.writelines(single_zip_member(path, ".csv"))
                 temporary.replace(extracted)
             path = extracted
-        cache_id = fingerprint([INVENTORY_VERSION, label_hash, digest, extensions, source["format"]])
+        cache_fields = [INVENTORY_VERSION, label_hash, digest, extensions, source["format"]]
+        if source["format"] == "cc_vertices":
+            # Older Python scans can omit records whose domain is the final field.
+            cache_fields.append("cc_vertices-v2")
+        cache_id = fingerprint(cache_fields)
         results = staging / f"{source['id']}-{cache_id}.tsv"
         jobs.append((source, extensions, path, results, snapshot_date(source, receipt)))
 

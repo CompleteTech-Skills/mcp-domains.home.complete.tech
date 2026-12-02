@@ -22,7 +22,7 @@ def splitter(fmt):
     if fmt == "cc_vertices":
         def parse(line):
             _, separator, rest = line.partition(b"\t")
-            domain = rest.partition(b"\t")[0] if separator else b""
+            domain = rest.partition(b"\t")[0].rstrip(b"\r\n") if separator else b""
             tld, _, label = domain.partition(b".")
             return label, tld
         return parse
