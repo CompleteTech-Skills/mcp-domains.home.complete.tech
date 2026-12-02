@@ -1,11 +1,51 @@
-![Royal blue outlined globe with azure meridian and equator lines and a gold padlock on a pale background](docs/images/banner.png)
+<!-- showcase:banner:start -->
+<p align="center">
+  <img src="docs/images/banner.png" alt="mcp-domains.home.complete.tech by CompleteTech LLC" width="100%">
+</p>
+<!-- showcase:banner:end -->
+
+<!-- showcase:nav:start -->
+**CompleteTech LLC Skills** · [All repositories](https://github.com/CompleteTech-Skills) · [Contributing](https://github.com/CompleteTech-Skills/.github/blob/main/CONTRIBUTING.md) · [Security](https://github.com/CompleteTech-Skills/.github/blob/main/SECURITY.md)
+<!-- showcase:nav:end -->
+
+<div align="center">
 
 # Domain Suite MCP
+
+<!-- showcase:badges:start -->
+![Language Python](https://img.shields.io/badge/language-Python-1E3A8A)
+![Type MCP server](https://img.shields.io/badge/type-MCP%20server-005ADD)
+<!-- showcase:badges:end -->
+
+<!-- showcase:tagline:start -->
+<!-- showcase:tagline:generated sha256=40b2c3fceb5ea4cf03796cef5e6c846c1ae97ba25956dd8f060d8ca5a12922b1 -->
+**Serve MCP tools for domain discovery, registrar comparison, heuristic scoring, and guarded domain registration.**
+<!-- showcase:tagline:end -->
+
+</div>
+
+---
+
+## About
 
 TypeScript Model Context Protocol (MCP) server for domain discovery, registrar
 comparison, heuristic scoring, and guarded domain registration.
 
-## Setup
+## Install
+
+```bash
+npm install
+```
+
+## Quick Start
+
+```bash
+complete-tech-domain-suite --help
+```
+
+## Notes
+
+### Setup
 
 Use Node.js 22 or newer for the commands below.
 
@@ -28,7 +68,7 @@ Namecheap needs API access and an allowlisted client IP. Exact quotes and live
 registration depend on provider permissions and API support. RDAP signals and
 estimated prices are not guarantees of availability or checkout cost.
 
-## Tools
+### Tools
 
 - `discover_domain_options`: generate and rank candidates for a naming brief.
 - `compare_domain_prices`: compare registrar quotes for one domain.
@@ -41,7 +81,7 @@ order; `live` enables billable registration attempts. Obtain explicit approval
 for the exact domain, registrar, and price before registering. A confirmation
 phrase is not authentication or a substitute for user consent.
 
-## HTTP transport
+### HTTP transport
 
 ```sh
 node --env-file=.env build/server-http.js
@@ -53,7 +93,7 @@ Use it only in a trusted local environment. Any network deployment needs an
 authenticated access layer and appropriate network controls, especially when
 registrar credentials or live purchasing are enabled.
 
-## Development and publication
+### Development and publication
 
 ```sh
 npm run typecheck
@@ -74,3 +114,21 @@ allowlist. These controls do not remove files already tracked in Git: review
 `git ls-files`, package contents, and all publishable history before release.
 Keep private backups and research outside any source archive intended to share.
 Run a secret scanner over both the current files and the complete Git history.
+
+<!-- showcase:credit:start -->
+<!-- generated-by: github-showcase-skill v=1.0.0 std=ct-std-v1 -->
+<p align="center"><sub>README styled with <a href="https://github.com/CompleteTech-Skills/github-showcase-skill">github-showcase-skill</a> by CompleteTech LLC · <a href="https://github.com/CompleteTech-Skills/github-showcase-skill#quick-start">Get the skill</a></sub></p>
+<!-- showcase:credit:end -->
+
+<!-- showcase:footer:start -->
+<p align="center">
+  <a href="https://www.complete.tech">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CompleteTech-Skills/github-showcase-skill/main/assets/brand/logo-dark.png">
+      <img src="https://raw.githubusercontent.com/CompleteTech-Skills/github-showcase-skill/main/assets/brand/logo.png" alt="CompleteTech LLC" width="200">
+    </picture>
+  </a>
+  <br>
+  Built by <a href="https://www.complete.tech">CompleteTech LLC</a> · Innovation at Every Integration
+</p>
+<!-- showcase:footer:end -->

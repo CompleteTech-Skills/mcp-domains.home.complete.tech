@@ -20,6 +20,18 @@
   "visibility": "public"
  },
  "outputs": {
+  "README.md": {
+   "bytes": 5286,
+   "fingerprint": "f0fe8247b1ab017bd08a93087d785dec7574607ff74e6c9d2344b8fbd5ff53c2",
+   "repository_id": 1409964680,
+   "sha256": "264c51665d6cfb5435977fdf71faf7e4111b01f23f1620d640e675a1279a10d3",
+   "staged_description": {
+    "live_description_sha256": "470ec6a1112defb5100fdc63bbb8f102cef86cc7e2ccb840712a4386307898b4",
+    "sha256": "2d01767d7cff0aaef49c7f32d2645b0eb8221504f247b7b5a6c408b502db2f7a",
+    "text": "Serve MCP tools for domain discovery, registrar comparison, heuristic scoring, and guarded domain registration."
+   },
+   "tagline_sha256": "0a0914c218ca9102c502e72691ba973e8d4693ed06d8dbd6b538d9610b7e1a53"
+  },
   "banner.png": {
    "bytes": 145506,
    "chips": [
@@ -66,6 +78,17 @@
    "repository_id": 1409964680,
    "scale": 2,
    "sha256": "7984ff5ac603c9c0b5f7d529b39b4e33df3c32bb2cd30d2956615d30274ebe7a"
+  },
+  "card.svg": {
+   "bytes": 31289,
+   "fingerprint": "85ff50d719698d91b9c39782f06221b20b56a3c0d42bb24f895a0c180910ad89",
+   "repository_id": 1409964680,
+   "sha256": "70b22c80dbffad5f56e36698e97b440467e5a8e9b8de6d98eecd9c8536393261",
+   "staged_description": {
+    "live_description_sha256": "470ec6a1112defb5100fdc63bbb8f102cef86cc7e2ccb840712a4386307898b4",
+    "sha256": "2d01767d7cff0aaef49c7f32d2645b0eb8221504f247b7b5a6c408b502db2f7a",
+    "text": "Serve MCP tools for domain discovery, registrar comparison, heuristic scoring, and guarded domain registration."
+   }
   }
  },
  "schema": 1,
