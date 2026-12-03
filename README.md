@@ -5,7 +5,7 @@
 <!-- showcase:banner:end -->
 
 <!-- showcase:nav:start -->
-**CompleteTech LLC Skills** · [All repositories](https://github.com/CompleteTech-Skills) · [Contributing](https://github.com/CompleteTech-Skills/.github/blob/main/CONTRIBUTING.md) · [Security](https://github.com/CompleteTech-Skills/.github/blob/main/SECURITY.md)
+**CompleteTech LLC Skills** · [All repositories](https://github.com/CompleteTech-Skills)
 <!-- showcase:nav:end -->
 
 <div align="center">
